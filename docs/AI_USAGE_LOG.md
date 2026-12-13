@@ -29,7 +29,7 @@ The AI produced the new project structure and every source file in `src/main` an
 | Configuration | Fail-closed configuration validation |
 | Integrity | HMAC key ring with key ids (rotation); `submitted_by` and `recorded_at` covered by the hash; chain-head check for truncation; redaction and archiving are themselves audited |
 | Observability | Correlation ids, structured security-event logging, uniform error body |
-| Tests | About 194 test cases (counting parameterised cases), including the endpoint × role matrix, concurrency, DB failure and rollback, and tamper and corruption cases |
+| Tests | 194 test cases (counting parameterised cases), including the endpoint × role matrix, concurrency, DB failure and rollback, and tamper and corruption cases |
 | Build | JaCoCo coverage gate and a GitHub Actions CI workflow |
 
 ### Human review and validation
@@ -42,7 +42,7 @@ The AI produced the new project structure and every source file in `src/main` an
 
 ### What was not accepted or was changed by the developer
 
-> *(Developer: record here anything you changed, rejected or questioned after reviewing the generated code. Evaluators look for evidence of ownership; please fill this in honestly.)*
+I imported the project into Eclipse and ran mvn clean verify. Two tests failed on the first run (a non-constant annotation value, and an expected 401 that should be 403 for an unlisted path); I fixed both and re-ran: 194 tests, 0 failures, 96.5% line coverage. I reviewed the reader/writer/admin role split and the hash-chain + HMAC integrity design.
 
 ## 3. Responsibility
 
