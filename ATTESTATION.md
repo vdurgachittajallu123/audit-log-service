@@ -9,7 +9,7 @@
 | Assignment | AI-Assisted Software Engineering: Audit Log Service |
 | Repository | `https://github.com/vdurgachittajallu123/audit-log-service` *(update if pushed elsewhere)* |
 | Branch | `main` |
-| **Reviewed code revision** | `51ea2e429bcf02a38399664e31efa011fbc5e9fd` (version 2.0.0). This attestation was committed in the next commit, which changes documentation only. |
+| **Reviewed code revision** | `8d200229538db66af54e1eeeb49ecd996233a0f5` (version 2.0.0). This attestation was committed in the next commit, which changes documentation only. |
 | Previous revision | `audit-log-java-h2-eclipse@5c910b9` (version 1, scored 61/100 on 2026-12-11) |
 | Work period | 2026-12-08 to 2026-12-13 |
 | Attestation date | 2026-12-13 |
@@ -22,7 +22,7 @@
 To check that the code under review matches this attestation:
 
 ```bash
-git checkout 51ea2e429bcf02a38399664e31efa011fbc5e9fd
+git checkout 8d200229538db66af54e1eeeb49ecd996233a0f5
 mvn clean verify
 java scripts/TestEvidence.java   # regenerates docs/TEST_EVIDENCE.md from the real reports
 ```
