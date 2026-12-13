@@ -1,0 +1,9 @@
+# Local development only. Activate with: --spring.profiles.active=dev
+# The H2 console is enabled ONLY here, and SecurityConfig restricts it to ROLE_AUDIT_ADMIN.
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false

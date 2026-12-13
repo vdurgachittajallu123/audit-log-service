@@ -1,0 +1,21 @@
+# Production-like profile. Activate with: --spring.profiles.active=prod
+# TLS is mandatory; plain HTTP requests are rejected by HttpsEnforcementFilter.
+server:
+  port: ${AUDIT_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: ${AUDIT_TLS_KEYSTORE}
+    key-store-password: ${AUDIT_TLS_KEYSTORE_PASSWORD}
+    key-store-type: PKCS12
+    enabled-protocols: TLSv1.3,TLSv1.2
+
+spring:
+  h2:
+    console:
+      enabled: false
+
+audit:
+  security:
+    require-https: true
+    rate-limit:
+      requests-per-minute: 60

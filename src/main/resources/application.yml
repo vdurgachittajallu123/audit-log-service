@@ -1,0 +1,65 @@
+# Default (protected) profile. Every secret is REQUIRED: there are no blank or
+# hard-coded defaults. If a variable is missing the application refuses to start.
+server:
+  port: ${AUDIT_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-exception: false
+  tomcat:
+    max-swallow-size: 64KB
+    max-http-form-post-size: 32KB
+
+spring:
+  application:
+    name: audit-log-service
+  datasource:
+    url: ${AUDIT_DB_URL:jdbc:h2:file:./data/auditdb;LOCK_TIMEOUT=10000}
+    username: ${AUDIT_DB_USERNAME:audit_app}
+    password: ${AUDIT_DB_PASSWORD}
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+  h2:
+    console:
+      enabled: false
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true   # mass-assignment / unexpected field protection
+    default-property-inclusion: non_null
+
+audit:
+  retention:
+    days: 365
+  security:
+    require-https: false            # set true by the prod profile
+    reader:
+      username: ${AUDIT_READER_USERNAME}
+      password: ${AUDIT_READER_PASSWORD}   # plain text (>=12 chars) or {bcrypt}$2a$...
+    writer:
+      username: ${AUDIT_WRITER_USERNAME}
+      password: ${AUDIT_WRITER_PASSWORD}
+    admin:
+      username: ${AUDIT_ADMIN_USERNAME}
+      password: ${AUDIT_ADMIN_PASSWORD}
+    lockout:
+      max-failures: 5
+      duration: 15m
+    rate-limit:
+      requests-per-minute: 120
+    max-request-bytes: 32768
+    bcrypt-strength: 12
+  integrity:
+    active-key-id: ${AUDIT_HMAC_ACTIVE_KEY_ID:v1}
+    keys:
+      v1: ${AUDIT_HMAC_KEY_V1}
+  payload:
+    max-depth: 5
+    max-fields: 50
+    max-bytes: 8192
+    max-future-skew: 5m
+
+logging:
+  pattern:
+    level: "%5p [requestId=%X{requestId:-none}]"

@@ -1,0 +1,32 @@
+# Test-only configuration. These credentials/keys exist only in the test classpath.
+spring:
+  datasource:
+    url: jdbc:h2:mem:audittest;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: test-db-password
+
+audit:
+  retention:
+    days: 30
+  security:
+    reader:
+      username: reader
+      password: Reader-Test-Pass1!
+    writer:
+      username: writer
+      password: Writer-Test-Pass1!
+    admin:
+      username: admin
+      password: Admin-Test-Pass1!
+    rate-limit:
+      requests-per-minute: 100000
+    bcrypt-strength: 10
+  integrity:
+    active-key-id: v1
+    keys:
+      v1: test-hmac-key-v1-at-least-32-bytes-long!!
+      v2: test-hmac-key-v2-at-least-32-bytes-long!!
+
+logging:
+  level:
+    SECURITY: INFO
