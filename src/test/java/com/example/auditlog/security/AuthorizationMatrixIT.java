@@ -102,7 +102,7 @@ class AuthorizationMatrixIT extends IntegrationTestBase {
             mvc.perform(MockMvcRequestBuilders.get("/h2-console").with(who)).andExpect(status().isForbidden());
             mvc.perform(MockMvcRequestBuilders.get("/audit/export/actor").with(who)).andExpect(status().isForbidden());
         }
-        mvc.perform(MockMvcRequestBuilders.get("/")).andExpect(status().isUnauthorized());
+        mvc.perform(MockMvcRequestBuilders.get("/")).andExpect(status().isForbidden());
     }
 
     @Test

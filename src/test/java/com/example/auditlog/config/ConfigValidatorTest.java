@@ -85,7 +85,7 @@ class ConfigValidatorTest {
 
     @ParameterizedTest
     @NullAndEmptySource
-    @ValueSource(strings = {"ab", "bad user", "x".repeat(65)})
+    @ValueSource(strings = {"ab", "bad user", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"})
     void rejectsInvalidUsernames(String bad) {
         var p = props(c(bad, "Reader-Pass-123!"), c("writer", "Writer-Pass-123!"), c("admin", "Admin-Pass-1234!"),
                 Map.of("v1", KEY), "v1", 12);
