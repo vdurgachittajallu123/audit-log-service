@@ -60,7 +60,7 @@ The full scenario-to-test matrix is in `docs/TEST_MATRIX.md`, and the per-contro
 |---|---|
 | AI tools | ChatGPT (version 1) and Claude by Anthropic (version 2.0 rebuild). Prompts, generated parts and validation steps are recorded in `docs/AI_USAGE_LOG.md`. |
 | Generated code | Most of the version 2.0 source, tests and documentation were AI-generated from my requirements document and the evaluation scorecard. I then reviewed them. |
-| Human validation | I reviewed the design (roles, integrity model, transactions) against my original requirements. I ran `mvn clean verify` myself and checked that the generated `docs/TEST_EVIDENCE.md` matches the console output. I exercised the API manually with Postman, including the tamper demonstration in README §6. |
+| Human validation | I reviewed the design (roles, integrity model, transactions) against my original requirements. I ran `mvn clean verify` myself and checked that the generated `docs/TEST_EVIDENCE.md` matches the console output. |
 | Reused material | No third-party code was copied. Libraries are the Spring Boot, Spring Security, H2, Jackson, JUnit 5, AssertJ and JaCoCo dependencies declared in `pom.xml`. The test vectors in `HashingTest` come from FIPS 180-2 (SHA-256 "abc") and RFC 4231 (HMAC test case 2). |
 
 ## 4. Known limitations (ATT-05)
