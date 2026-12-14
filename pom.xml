@@ -20,7 +20,7 @@
 
     <properties>
         <java.version>21</java.version>
-        <jacoco.version>0.8.12</jacoco.version>
+        <jacoco.version>0.8.16</jacoco.version>
         <!-- Coverage gate enforced by "mvn verify" (see docs/TEST_EVIDENCE.md) -->
         <coverage.line.minimum>0.85</coverage.line.minimum>
         <coverage.branch.minimum>0.70</coverage.branch.minimum>
